@@ -1,0 +1,22 @@
+name: C++17 module tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sdk/module.hpp'
+      - 'examples/pressure.hpp'
+      - 'examples/motor.hpp'
+      - 'tests/modules.cpp'
+      - '.github/workflows/modules.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic tests/modules.cpp -o /tmp/empathy-modules
+      - run: /tmp/empathy-modules
