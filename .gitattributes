@@ -1,0 +1,5 @@
+* text=auto eol=lf
+lib/** -text
+tools/vendor/** -text
+clients/operit/vendor/** -text
+webui/os_page.html -text

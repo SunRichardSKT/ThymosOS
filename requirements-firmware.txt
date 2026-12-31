@@ -1,0 +1,2 @@
+# RevE: install in the ESP-IDF 4.4.7 Python environment.
+zopfli==0.4.3

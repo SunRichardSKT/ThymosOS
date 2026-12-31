@@ -1,0 +1,33 @@
+menu "Thymos OS"
+    config THYMOS_DEVICE_MS
+        int "RevE device service interval (ms)"
+        range 1 10
+        default 2
+    config THYMOS_CMD_DEPTH
+        int "Pending actuator commands"
+        range 2 16
+        default 8
+    config THYMOS_EVENT_DEPTH
+        int "Interaction backlog per subscriber"
+        range 4 32
+        default 8
+    config THYMOS_PEAK_MA
+        int "Verified available actuator budget (mA, 0 = no grant)"
+        range 0 5000
+        default 0
+    config THYMOS_HEART_GUARD_VERIFIED
+        bool "Independent motor timeout, cutoff and supply verified on this assembly"
+        default n
+    config THYMOS_HEART_IDLE_MA
+        int "Measured heartbeat idle current (mA)"
+        range 0 5000
+        default 0
+    config THYMOS_HEART_TYPICAL_MA
+        int "Measured heartbeat typical current (mA)"
+        range 0 5000
+        default 0
+    config THYMOS_HEART_MA
+        int "Measured heartbeat peak current (mA, 0 = unknown)"
+        range 0 5000
+        default 0
+endmenu

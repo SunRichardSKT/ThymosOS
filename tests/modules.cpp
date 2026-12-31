@@ -127,5 +127,5 @@ int main() {
     pwm.fail = false;
     assert(registry.add(motor, services) == Err::ok && !pwm.duty);
     assert(registry.clear(80) == Err::ok);
-    std::puts("EmpathyOS module tests passed");
+    std::puts("Thymos OS module tests passed");
 }
